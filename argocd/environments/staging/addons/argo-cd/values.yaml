@@ -1,0 +1,27 @@
+global:
+  domain: argo-aws.staging.viewlift.com
+  nodeSelector:
+    workload: application
+    kubernetes.io/arch: arm64
+  tolerations:
+    - key: workload
+      value: application
+      effect: NoSchedule 
+
+# values-argocd.yaml (staging)
+# configs:
+#   cm:
+#     application:
+#       instanceLabelKey: argocd.argoproj.io/staging-instance 
+
+configs:
+  # argocd-cm is owned by the argocd-rbac app (helm-charts infra-charts/argocd-rbac-operator):
+  # url, oidc, installationID, tracking method. Don't let this chart render it.
+  cm:
+    create: false
+  params:
+    create: true
+    application.instanceLabelKey: argocd.argoproj.io/staging-instance
+  
+  rbac:
+    scopes: "[groups, email]"

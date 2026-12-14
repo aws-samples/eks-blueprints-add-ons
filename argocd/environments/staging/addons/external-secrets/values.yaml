@@ -1,0 +1,23 @@
+nodeSelector:
+  workload: application
+  kubernetes.io/arch: arm64
+tolerations:
+  - key: workload
+    value: application
+    effect: NoSchedule
+webhook:
+  nodeSelector:
+    workload: application
+    kubernetes.io/arch: arm64
+  tolerations:
+    - key: workload
+      value: application
+      effect: NoSchedule
+certController:
+  nodeSelector:
+    workload: application
+    kubernetes.io/arch: arm64
+  tolerations:
+    - key: workload
+      value: application
+      effect: NoSchedule

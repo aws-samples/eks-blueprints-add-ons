@@ -1,0 +1,29 @@
+global:
+  nodeSelector:
+    workload: application
+    kubernetes.io/arch: arm64
+  tolerations:
+    - key: workload
+      value: application
+      effect: NoSchedule
+
+configs:
+  rbac:
+    scopes: "[groups, email]"
+
+# Prod Argo CD is VPN-only, restricted to Pritunl VPN IPs.
+server:
+  service:
+    type: ClusterIP
+    annotations: null
+  ingress:
+    enabled: true
+    ingressClassName: alb
+    hostname: argo.prod.monumentalsportsnetwork.com
+    annotations:
+      alb.ingress.kubernetes.io/scheme: internet-facing
+      alb.ingress.kubernetes.io/target-type: ip
+      alb.ingress.kubernetes.io/backend-protocol: HTTPS
+      alb.ingress.kubernetes.io/listen-ports: '[{"HTTPS":443}]'
+      alb.ingress.kubernetes.io/certificate-arn: arn:aws:acm:us-east-1:367970773168:certificate/bea12cfc-1042-4d8b-b631-a70f85b520ff
+      alb.ingress.kubernetes.io/inbound-cidrs: 23.22.127.80/32,100.49.7.219/32

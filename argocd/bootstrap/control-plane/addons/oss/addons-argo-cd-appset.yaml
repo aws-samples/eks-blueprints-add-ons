@@ -30,13 +30,13 @@ spec:
                 matchLabels:
                   environment: staging
               values:
-                addonChartVersion: 5.45.0
+                addonChartVersion: 9.4.4  # ArgoCD v3.3.2 (same as argocd-dev on this cluster)
           - clusters:
               selector:
                 matchLabels:
-                  environment: prod
+                  environment: msn-prod
               values:
-                addonChartVersion: 5.45.0
+                addonChartVersion: 10.20.9  # ArgoCD v3.6.6 - fixes CVE-2024-21652, CVE-2024-21662
   template:
     metadata:
       name: addon-{{name}}-{{values.addonChart}}

@@ -23,17 +23,13 @@ spec:
                     values: [in-cluster]
                   - key: enable_aws_cloudwatch_metrics
                     operator: In
-                    values: ['true']
-          - clusters:
-              selector:
-                matchLabels:
-                  environment: staging
-              values:
-                addonChartVersion: 0.0.9
-          - clusters:
-              selector:
-                matchLabels:
-                  environment: prod
+                    values: ['false']
+                  - key: environment
+                    operator: NotIn
+                    values: [prod]
+                  - key: environment
+                    operator: NotIn
+                    values: [staging]
               values:
                 addonChartVersion: 0.0.9
   template:

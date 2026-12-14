@@ -24,16 +24,17 @@ spec:
                   - key: enable_kube_prometheus_stack
                     operator: In
                     values: ['true']
+                  - key: environment
+                    operator: NotIn
+                    values: [staging]
+                  - key: environment
+                    operator: NotIn
+                    values: [prod]
+
           - clusters:
               selector:
                 matchLabels:
-                  environment: staging
-              values:
-                addonChartVersion: 50.0.0
-          - clusters:
-              selector:
-                matchLabels:
-                  environment: prod
+                  environment: msn-uat
               values:
                 addonChartVersion: 50.0.0
   template:
